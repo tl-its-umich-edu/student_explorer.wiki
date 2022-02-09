@@ -16,6 +16,7 @@ FROM CNLYR002.FC_STDNT_CLASS_ASSGN fsca, CNLYR002.DM_CLASS_SITE dcs
 WHERE lower(dcs.CLASS_SITE_DES) LIKE '%math%' 
 AND fsca.CLASS_SITE_KEY = dcs.CLASS_SITE_KEY 
 GROUP BY dcs.CLASS_SITE_DES 
+```
 
 3. Get the student explorer tool usage data for cohorts, based on event pattern of '/students/<student_uniqname>/':
 ```
