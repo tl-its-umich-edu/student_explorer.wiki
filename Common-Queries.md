@@ -66,3 +66,23 @@ group by year(event_date), mc.group
 order by year(event_date), mc.group
 
 ```
+
+5. monthly usage data group by cohort group:
+```
+SELECT
+	count(*) as usage_count, YEAR(te.`timestamp`), MONTH(te.`timestamp`)
+	-- , DAY(te.`timestamp`) ,ms.cohort_id as cohort_code
+FROM
+	tracking_event te, management_studentcohortmentor ms
+where
+	name='PageViewed'
+	and note like '/students/%/'
+	and note not like '%/class_sites/%'
+	and replace(replace(note, '/students/', ''), '/', '') = ms.student_id
+	and YEAR(te.`timestamp`) >= 2016
+GROUP BY YEAR(te.timestamp),
+	Month(te.timestamp)
+	-- ,ms.cohort_id
+order by YEAR(te.timestamp),
+	Month(te.timestamp)
+```
